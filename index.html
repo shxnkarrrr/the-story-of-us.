@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story of Shankar &amp; Bhakti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine: #542630;
+  --rose: #a66d75;
+  --cream: #faf8f5;
+  --ink: #302629;
+  --muted: #85777a;
+  --line: #e7dedb;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Great Vibes", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+}
+header {
+  min-height: 76px;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  font: 600 26px var(--serif);
+  color: var(--wine);
+}
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a {
+  text-decoration: none;
+  color: #51464a;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+nav a:hover { color: var(--rose); }
+
+.hero {
+  padding: 65px 7%;
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  border: 1px solid var(--wine);
+  margin: 22px 3%;
+  background: white;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--rose);
+  text-transform: uppercase;
+}
+h1 {
+  font: 500 clamp(58px, 8vw, 100px)/.95 var(--serif);
+  color: var(--wine);
+  margin: 25px 0;
+}
+.hero-copy p {
+  font: 22px/1.5 var(--serif);
+  color: #685b5d;
+  max-width: 430px;
+}
+.signature {
+  font: 34px var(--script);
+  color: var(--rose);
+  margin-top: 22px;
+}
+.hero-photo {
+  height: 390px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.photo-frame {
+  width: 80%;
+  height: 90%;
+  padding: 12px 12px 40px;
+  background: white;
+  box-shadow: 0 12px 35px #38252b25;
+  transform: rotate(-3deg);
+  position: relative;
+}
+.photo {
+  background: linear-gradient(145deg, #e9ded9, #d7c5c0);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #725c60;
+  text-align: center;
+  font: 20px var(--serif);
+  width: 100%;
+  height: 100%;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.frame-caption {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 26px var(--script);
+  color: var(--wine);
+}
+.small-frame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100px;
+  height: 125px;
+  background: white;
+  padding: 7px 7px 22px;
+  box-shadow: 0 8px 20px #0002;
+  transform: rotate(8deg);
+}
+
+section {
+  padding: 75px 8%;
+  max-width: 1250px;
+  margin: auto;
+}
+.section-top { text-align: center; margin-bottom: 40px; }
+h2 {
+  font: 500 clamp(38px, 5vw, 52px) var(--serif);
+  color: var(--wine);
+}
+.section-top p {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.story-photo {
+  height: 350px;
+  padding: 12px;
+  background: white;
+  box-shadow: 0 10px 30px #0001;
+}
+.story-copy h3 {
+  font: 500 38px var(--serif);
+  color: var(--wine);
+  margin: 14px 0;
+}
+.story-copy p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #77696b;
+  margin-bottom: 12px;
+}
+.date {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--rose);
+  text-transform: uppercase;
+}
+.note {
+  border-block: 1px solid var(--line);
+  padding: 30px 15px;
+  text-align: center;
+  margin: 50px auto 0;
+}
+.note p, .message p {
+  font: italic 26px/1.5 var(--serif);
+  color: var(--wine);
+}
+.note span, .message span {
+  display: block;
+  margin-top: 12px;
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.timeline, .album, .message-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.event, .album-card {
+  background: white;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.event .photo, .album-card .photo { height: 230px; }
+.event h3 {
+  font: 500 27px var(--serif);
+  color: var(--wine);
+  margin: 16px 5px 6px;
+}
+.event .date { margin: 0 5px; }
+.event p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 8px 5px 14px;
+}
+.album-card {
+  padding: 10px 10px 24px;
+  box-shadow: 0 7px 25px #0001;
+}
+.album-card:nth-child(even) { transform: rotate(1deg); }
+.album-card p {
+  text-align: center;
+  font: 22px var(--serif);
+  color: var(--wine);
+  margin-top: 12px;
+}
+button {
+  border: 0;
+  border-radius: 30px;
+  background: var(--wine);
+  color: white;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover { background: var(--rose); }
+.album-action { text-align: center; margin-top: 30px; }
+
+.message {
+  padding: 28px 20px;
+  background: white;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+/* Saali Gang */
+.saali-section {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 35px 20px;
+  background: #090909;
+  color: white;
+  border: 1px solid #303030;
+  border-radius: 20px;
+}
+.saali-section h2 { color: #d99ba8; }
+.saali-section .eyebrow { color: #c58b99; }
+.saali-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.saali-card { min-width: 0; }
+.saali-card .photo {
+  aspect-ratio: 4 / 5;
+  height: auto;
+  border-radius: 16px;
+  background: #242124;
+  color: #d99ba8;
+}
+.saali-card h3 { margin: 14px 0 8px; font-size: 19px; }
+.saali-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+.saali-badge.green { background: #063b22; color: #73efa9; }
+.saali-badge.purple { background: #30154f; color: #d6adff; }
+.saali-card p {
+  margin-top: 12px;
+  color: #ddd;
+  line-height: 1.6;
+}
+.saali-quote {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #444;
+  text-align: center;
+  font: italic 26px Georgia, serif;
+  color: #d99ba8;
+}
+
+.future {
+  background: var(--wine);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+  margin: 30px 3%;
+}
+.future .eyebrow { color: #e4b7b8; }
+.future h2 { color: white; margin: 18px 0; }
+.future p { font: 23px/1.6 var(--serif); color: #f3e2e1; }
+.future .signature { color: #edc6c5; }
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  font: 18px var(--serif);
+}
+@media (max-width: 760px) {
+  header { flex-direction: column; gap: 12px; padding: 14px; }
+  nav { gap: 12px; justify-content: center; }
+  nav a { font-size: 10px; }
+  .hero, .story { grid-template-columns: 1fr; gap: 24px; }
+  .hero { padding: 35px 16px; margin: 12px; }
+  .hero-copy { text-align: center; }
+  .hero-copy p { margin: auto; }
+  .hero-photo { height: 300px; }
+  section { padding: 50px 6%; }
+  .timeline, .album, .message-grid { grid-template-columns: 1fr; }
+  .story-photo { height: 290px; }
+}
+@media (max-width: 600px) {
+  .saali-grid { grid-template-columns: 1fr; }
+  .saali-section { margin: 20px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" id="brand"></div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#story">OUR STORY</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#album">ALBUM</a>
+    <a href="#saali-gang">SAALI GANG</a>
+    <a href="#future">FUTURE</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div class="hero-copy">
+      <div class="eyebrow">A story written in little moments</div>
+      <h1>The Story<br>of Us.</h1>
+      <p>Two names, countless memories, and a journey that is still being written.</p>
+      <div class="signature" id="signature"></div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <div class="photo" id="heroPhoto"></div>
+        <div class="frame-caption">You &amp; Me ♡</div>
+      </div>
+      <div class="small-frame"><div class="photo" id="smallPhoto"></div></div>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="section-top">
+      <div class="eyebrow">A little introduction</div>
+      <h2>Our Story</h2>
+      <p>HOW IT ALL BEGAN</p>
+    </div>
+    <div class="story">
+      <div class="story-photo"><div class="photo" id="storyPhoto"></div></div>
+      <div class="story-copy">
+        <div class="date">A story of two hearts</div>
+        <h3>Meeting the right person at the right time.</h3>
+        <p>Sometimes the most beautiful stories begin quietly. One little moment turns into a memory, and that memory becomes a chapter worth keeping forever.</p>
+        <p>And somewhere in this story, a special name was born — <strong>Shakti</strong>.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p>“Some people become a beautiful part of your story without even trying.”</p>
+      <span>A LITTLE NOTE FOR YOU ♡</span>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="section-top">
+      <div class="eyebrow">The moments we keep</div>
+      <h2>Our Timeline</h2>
+      <p>THREE MOMENTS, A THOUSAND FEELINGS</p>
+    </div>
+    <div class="timeline" id="timelineCards"></div>
+  </section>
+
+  <section id="album">
+    <div class="section-top">
+      <div class="eyebrow">Unposed, unexpected, unforgettable</div>
+      <h2>The Little Moments</h2>
+      <p>OUR CRAZY LITTLE ALBUM</p>
+    </div>
+    <div class="album" id="albumCards"></div>
+    <div class="album-action">
+      <button id="shuffle" type="button">Shuffle memories ♡</button>
+    </div>
+  </section>
+
+  <section id="saali-gang" class="saali-section">
+    <div class="section-top">
+      <div class="eyebrow">The bonus family</div>
+      <h2>Meet Her Favourite People</h2>
+    </div>
+    <div class="saali-grid">
+      <article class="saali-card">
+        <div class="photo" id="purvaPhoto"></div>
+        <h3>Purva ❤️</h3>
+        <span class="saali-badge green">Special One</span>
+        <p>Her closest person, and my most important saali!</p>
+      </article>
+      <article class="saali-card">
+        <div class="photo" id="anuPhoto"></div>
+        <h3>Anu 😂</h3>
+        <span class="saali-badge purple">Partner in Fun</span>
+        <p>Another special saali. Officially part of the fun squad!</p>
+      </article>
+    </div>
+    <p class="saali-quote">“Love comes with a bonus family!” 😂</p>
+  </section>
+
+  <section>
+    <div class="section-top">
+      <div class="eyebrow">Little words, big feelings</div>
+      <h2>Notes Along The Way</h2>
+    </div>
+    <div class="message-grid">
+      <div class="message"><p>“One meeting, a thousand memories.”</p><span>NOTE 01</span></div>
+      <div class="message"><p>“The best moments are often unplanned.”</p><span>NOTE 02</span></div>
+      <div class="message"><p>“Still so many pages left to write.”</p><span>NOTE 03</span></div>
+    </div>
+  </section>
+
+  <div class="future" id="future">
+    <div class="eyebrow">The next chapter</div>
+    <h2>To Be Continued...</h2>
+    <p>More memories. More laughter.<br>More little adventures together.</p>
+    <div class="signature">Until our wedding ♡</div>
+  </div>
+</main>
+
+<footer>
+  <p>This isn't the end of our story. It's just another page.</p>
+  <p id="footerNames"></p>
+</footer>
+
+<script>
+// YAHAN names, dates aur photo filenames change karo.
+const config = {
+  names: "Shankar & Bhakti",
+  hero: "photos/cover.jpg",
+  small: "photos/extra.jpg",
+  story: "photos/story.jpg",
+  purva: "photos/purva.jpg",
+  anu: "photos/anu.jpg",
+
+  events: [
+    {
+      title: "The First Look",
+      date: "DD Month YYYY",
+      photo: "photos/first-look.jpg",
+      text: "And that's where our little story began."
+    },
+    {
+      title: "Our First Meeting",
+      date: "DD Month YYYY",
+      photo: "photos/first-meeting.jpg",
+      text: "A day that became a memory to keep."
+    },
+    {
+      title: "The Proposal",
+      date: "DD Month YYYY",
+      photo: "photos/proposal.jpg",
+      text: "A special chapter in our little story."
+    }
+  ],
+
+  album: [
+    { photo: "photos/01.jpg", caption: "My favourite human ♡" },
+    { photo: "photos/02.jpg", caption: "Drama queen 😂" },
+    { photo: "photos/03.jpg", caption: "Random but special" },
+    { photo: "photos/04.jpg", caption: "Our silly side" },
+    { photo: "photos/05.jpg", caption: "A little happiness" },
+    { photo: "photos/06.jpg", caption: "Just us ♡" }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+
+$("brand").textContent = config.names;
+$("signature").textContent = config.names + " ♡";
+$("footerNames").textContent = config.names + " · The Story of Us ♡";
+document.title = "The Story of " + config.names;
+
+function setPhoto(element, path, label) {
+  element.textContent = label;
+  const img = document.createElement("img");
+  img.alt = label;
+  img.onload = () => element.replaceChildren(img);
+  img.src = path;
+}
+
+setPhoto($("heroPhoto"), config.hero, "Our favourite photograph");
+setPhoto($("smallPhoto"), config.small, "♡");
+setPhoto($("storyPhoto"), config.story, "A special photograph of us");
+setPhoto($("purvaPhoto"), config.purva, "Purva");
+setPhoto($("anuPhoto"), config.anu, "Anu");
+
+config.events.forEach(event => {
+  const card = document.createElement("article");
+  card.className = "event";
+  card.innerHTML = '<div class="photo"></div><h3></h3><div class="date"></div><p></p>';
+
+  setPhoto(card.querySelector(".photo"), event.photo, event.title);
+  card.querySelector("h3").textContent = event.title;
+  card.querySelector(".date").textContent = event.date;
+  card.querySelector("p").textContent = event.text;
+  $("timelineCards").appendChild(card);
+});
+
+let memories = [...config.album];
+
+function renderAlbum() {
+  $("albumCards").replaceChildren();
+
+  memories.forEach(memory => {
+    const card = document.createElement("article");
+    card.className = "album-card";
+
+    const photo = document.createElement("div");
+    photo.className = "photo";
+
+    const caption = document.createElement("p");
+    caption.textContent = memory.caption;
+
+    setPhoto(photo, memory.photo, memory.caption);
+    card.append(photo, caption);
+    $("albumCards").appendChild(card);
+  });
+}
+
+$("shuffle").addEventListener("click", () => {
+  for (let i = memories.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [memories[i], memories[j]] = [memories[j], memories[i]];
+  }
+  renderAlbum();
+});
+
+renderAlbum();
+</script>
+</body>
+</html>
